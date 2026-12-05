@@ -25,6 +25,13 @@ export default function HomeScreen({ navigation }) {
       >
         {/* CABEÇALHO */}
         <View style={styles.cabecalho}>
+          <Pressable
+            style={styles.botaoVoltar}
+            onPress={() => navigation.goBack()}
+          >
+            <Text style={styles.setaVoltar}>‹</Text>
+          </Pressable>
+
           <Image
             source={require("../../assets/images/logo-si.png")}
             style={styles.logo}
@@ -36,10 +43,6 @@ export default function HomeScreen({ navigation }) {
 
             <Text style={styles.descricaoEmpresa}>Sistema de Reciclagem</Text>
           </View>
-
-          <Pressable style={styles.notificacao} onPress={() => {}}>
-            <Text style={styles.iconeNotificacao}>♻︎</Text>
-          </Pressable>
         </View>
 
         {/* IDENTIFICAÇÃO DO COOPERADO */}
@@ -116,6 +119,18 @@ const styles = StyleSheet.create({
   },
 
   // Cabeçalho
+  botaoVoltar: {
+    width: 32,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  setaVoltar: {
+    color: "#FFFFFF",
+    fontSize: 45,
+    lineHeight: 50,
+  },
+
   cabecalho: {
     height: 170,
     backgroundColor: "#00552E",
@@ -123,7 +138,7 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 24,
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 26,
+    paddingHorizontal: 16,
     paddingTop: 20,
   },
 
@@ -132,6 +147,8 @@ const styles = StyleSheet.create({
     height: 68,
     borderRadius: 40,
     backgroundColor: "#FFFFFF",
+    marginLeft: 8,
+    marginRight: 2,
   },
 
   identidade: {
@@ -154,11 +171,6 @@ const styles = StyleSheet.create({
 
   notificacao: {
     padding: 10,
-  },
-
-  iconeNotificacao: {
-    color: "#FFFFFF",
-    fontSize: 34,
   },
 
   // Identificação do cooperado
@@ -238,7 +250,7 @@ const styles = StyleSheet.create({
   imagemReciclagem: {
     width: 85,
     height: 85,
-    tintColor: '#FFFFFF',
+    tintColor: "#FFFFFF",
   },
 
   divisorBanner: {
