@@ -304,10 +304,10 @@ const styles = StyleSheet.create({
   },
 
   logo: {
-    width: 78,
-    height: 78,
-    marginLeft: 8,
-    marginRight: 18,
+    width: 88,
+    height: 88,
+    marginLeft: 1,
+    marginRight: 8,
   },
 
   tituloCabecalho: {
