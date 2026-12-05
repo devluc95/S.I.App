@@ -25,6 +25,31 @@ export default function FiltersScreen({ navigation }) {
     return `${dia}/${mes}/${ano}`;
   }
 
+  function atualizarData(texto, campo) {
+    const numeros = texto.replace(/\D/g, "").slice(0, 8);
+
+    let dataFormatada = numeros;
+
+    if (numeros.length > 2) {
+      dataFormatada = numeros.substring(0, 2) + "/" + numeros.substring(2);
+    }
+
+    if (numeros.length > 4) {
+      dataFormatada =
+        numeros.substring(0, 2) +
+        "/" +
+        numeros.substring(2, 4) +
+        "/" +
+        numeros.substring(4);
+    }
+
+    if (campo === "inicial") {
+      setDataInicial(dataFormatada);
+    } else {
+      setDataFinal(dataFormatada);
+    }
+  }
+
   function converterData(data) {
     const [dia, mes, ano] = data.split("/");
     return new Date(Number(ano), Number(mes) - 1, Number(dia));
@@ -107,6 +132,13 @@ export default function FiltersScreen({ navigation }) {
 
       {/* CABEÇALHO */}
       <View style={styles.cabecalho}>
+        <Pressable
+          style={styles.botaoVoltar}
+          onPress={() => navigation.goBack()}
+        >
+          <Text style={styles.setaVoltar}>‹</Text>
+        </Pressable>
+
         <Image
           source={require("../../assets/images/logo-si.png")}
           style={styles.logo}
@@ -144,11 +176,11 @@ export default function FiltersScreen({ navigation }) {
               <TextInput
                 style={styles.inputData}
                 value={dataInicial}
-                onChangeText={setDataInicial}
+                onChangeText={(texto) => atualizarData(texto, "inicial")}
                 placeholder="DD/MM/AAAA"
                 keyboardType="numeric"
                 maxLength={10}
-                editable={false}
+                editable={true}
               />
             </View>
 
@@ -168,11 +200,11 @@ export default function FiltersScreen({ navigation }) {
               <TextInput
                 style={styles.inputData}
                 value={dataFinal}
-                onChangeText={setDataFinal}
+                onChangeText={(texto) => atualizarData(texto, "final")}
                 placeholder="DD/MM/AAAA"
                 keyboardType="numeric"
                 maxLength={10}
-                editable={false}
+                editable={true}
               />
             </View>
           </View>
@@ -265,6 +297,18 @@ const styles = StyleSheet.create({
   },
 
   // Cabeçalho
+  botaoVoltar: {
+    width: 32,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  setaVoltar: {
+    color: "#FFFFFF",
+    fontSize: 45,
+    lineHeight: 50,
+  },
+
   cabecalho: {
     height: 170,
     backgroundColor: "#00552E",
@@ -272,7 +316,7 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 24,
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 26,
+    paddingHorizontal: 16,
     paddingTop: 20,
   },
 
