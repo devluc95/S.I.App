@@ -18,7 +18,7 @@ import {
 import { File, Paths } from "expo-file-system";
 
 export default function ReportScreen({ navigation, route }) {
-  // Recebe os dados enviados pela tela FiltersScreen
+  // RECEBIMENTO DOS DADOS ENVIADOS PELA TELA DE FILTROS
   const [processandoPDF, setProcessandoPDF] = useState(false);
   const {
     dataInicial = "",
@@ -28,8 +28,7 @@ export default function ReportScreen({ navigation, route }) {
     agrupado = "Sim",
   } = route.params || {};
 
-  // Lançamentos demonstrativos.
-  // Posteriormente serão substituídos pelos dados da API.
+  // DADOS DEMONSTRATIVOS DOS LANÇAMENTOS, AGUARDANDO INTEGRAÇÃO COM A API.
   const lancamentos = [
     {
       material: "300010 - Alumínio Latinha",
@@ -51,6 +50,7 @@ export default function ReportScreen({ navigation, route }) {
     },
   ];
 
+  // CÁLCULO DOS TOTAIS DO RELATÓRIO
   const totalPeso = lancamentos.reduce((total, item) => total + item.peso, 0);
 
   const totalProducao = lancamentos.reduce(
@@ -58,6 +58,7 @@ export default function ReportScreen({ navigation, route }) {
     0,
   );
 
+  // FORMATAÇÃO DOS VALORES MONETÁRIOS E QUANTIDADES
   function formatarMoeda(valor) {
     return valor.toLocaleString("pt-BR", {
       minimumFractionDigits: 2,
@@ -65,6 +66,7 @@ export default function ReportScreen({ navigation, route }) {
     });
   }
 
+  // GERAÇÃO DO ARQUIVO PDF COM OS DADOS DO RELATÓRIO
   async function obterPDF() {
     const uri = await gerarRelatorioPDF({
       dataInicial,
@@ -81,6 +83,7 @@ export default function ReportScreen({ navigation, route }) {
     return uri;
   }
 
+  // PROCESSAMENTO E SALVAMENTO DO RELATÓRIO EM PDF
   async function salvarPDF() {
     try {
       setProcessandoPDF(true);
@@ -102,6 +105,7 @@ export default function ReportScreen({ navigation, route }) {
     }
   }
 
+  // PROCESSAMENTO E COMPARTILHAMENTO DO RELATÓRIO EM PDF
   async function compartilharPDF() {
     try {
       setProcessandoPDF(true);
@@ -125,7 +129,7 @@ export default function ReportScreen({ navigation, route }) {
     <View style={styles.container}>
       <StatusBar backgroundColor="#00552E" barStyle="light-content" />
 
-      {/* CABEÇALHO */}
+      {/* CABEÇALHO DA TELA DE RELATÓRIO */}
       <View style={styles.cabecalho}>
         <Pressable
           style={styles.botaoVoltar}
@@ -165,7 +169,7 @@ export default function ReportScreen({ navigation, route }) {
           </View>
         </View>
 
-        {/* PERÍODO */}
+        {/* PERÍODO CONSULTADO */}
         <View style={styles.cartaoInformacao}>
           <View style={styles.iconeCircular}>
             <Text style={styles.iconeCalendario}>▦</Text>
@@ -180,9 +184,9 @@ export default function ReportScreen({ navigation, route }) {
           </View>
         </View>
 
-        {/* TABELA DE LANÇAMENTOS */}
+        {/* TABELA DE LANÇAMENTOS DA PRODUÇÃO */}
         <View style={styles.tabela}>
-          {/* CABEÇALHO DA TABELA */}
+          {/* CABEÇALHO DAS COLUNAS DA TABELA */}
           <View style={styles.cabecalhoTabela}>
             <Text style={[styles.tituloColuna, styles.colunaData]}>Data</Text>
 
@@ -203,7 +207,7 @@ export default function ReportScreen({ navigation, route }) {
             </Text>
           </View>
 
-          {/* LANÇAMENTOS */}
+          {/* LISTAGEM DOS LANÇAMENTOS */}
           {lancamentos.map((item, index) => (
             <View key={index} style={styles.linhaTabela}>
               <Text style={[styles.celula, styles.colunaData]}>
@@ -229,7 +233,7 @@ export default function ReportScreen({ navigation, route }) {
           ))}
         </View>
 
-        {/* TOTAIS */}
+        {/* RESUMO DOS TOTAIS DA PRODUÇÃO */}
         <View style={styles.resumoTotais}>
           <View style={styles.cartaoTotal}>
             <Text style={styles.iconeTotal}>⚖</Text>
@@ -260,7 +264,7 @@ export default function ReportScreen({ navigation, route }) {
           </View>
         </View>
 
-        {/* BOTÕES */}
+        {/* BOTÕES DE NAVEGAÇÃO E EXPORTAÇÃO */}
         <View style={styles.botoesRodape}>
           <Pressable
             style={styles.botaoFiltros}
@@ -301,7 +305,7 @@ export default function ReportScreen({ navigation, route }) {
         </View>
       </ScrollView>
 
-      {/* RODAPÉ DECORATIVO */}
+      {/* RODAPÉ DA APLICAÇÃO */}
       <View style={styles.rodape}>
         <Text style={styles.iconeRodape}>♻</Text>
       </View>

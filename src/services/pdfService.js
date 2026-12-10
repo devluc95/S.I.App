@@ -4,6 +4,7 @@ import { Asset } from "expo-asset";
 import * as Sharing from "expo-sharing";
 import { File, Paths } from "expo-file-system";
 
+// TRATAMENTO DE CARACTERES ESPECIAIS PARA GERAÇÃO DO HTML
 function escaparHTML(valor) {
   return String(valor ?? "")
     .replace(/&/g, "&amp;")
@@ -13,6 +14,7 @@ function escaparHTML(valor) {
     .replace(/'/g, "&#039;");
 }
 
+// FORMATAÇÃO DE VALORES MONETÁRIOS
 function formatarMoeda(valor) {
   return Number(valor || 0).toLocaleString("pt-BR", {
     minimumFractionDigits: 2,
@@ -20,6 +22,7 @@ function formatarMoeda(valor) {
   });
 }
 
+// FORMATAÇÃO DE VALORES DE PESO
 function formatarPeso(valor) {
   return Number(valor || 0).toLocaleString("pt-BR", {
     minimumFractionDigits: 2,
@@ -27,6 +30,7 @@ function formatarPeso(valor) {
   });
 }
 
+// CARREGAMENTO E CONVERSÃO DA LOGOMARCA PARA BASE64
 async function carregarLogo() {
   const logo = Asset.fromModule(require("../../assets/images/logo-r3.png"));
 
@@ -41,6 +45,7 @@ async function carregarLogo() {
   return `data:image/png;base64,${imagemBase64}`;
 }
 
+// GERAÇÃO DO RELATÓRIO EM PDF
 export async function gerarRelatorioPDF({
   dataInicial,
   dataFinal,
@@ -338,6 +343,7 @@ export async function gerarRelatorioPDF({
   return novoArquivo.uri;
 }
 
+// SALVAMENTO DO PDF NO DIRETÓRIO ESCOLHIDO PELO USUÁRIO
 export async function salvarRelatorioPDF(uri) {
   // Solicita que o usuário escolha uma pasta
   const permissao =
@@ -370,6 +376,7 @@ export async function salvarRelatorioPDF(uri) {
   return true;
 }
 
+// COMPARTILHAMENTO DO PDF POR MEIO DOS APLICATIVOS DISPONÍVEIS
 export async function compartilharRelatorioPDF(uri) {
   const disponivel = await Sharing.isAvailableAsync();
 

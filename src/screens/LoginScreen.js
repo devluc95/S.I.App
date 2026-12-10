@@ -16,29 +16,31 @@ import {
 } from "react-native";
 
 export default function LoginScreen({ navigation }) {
-  // Estados dos campos
+  // GERENCIAMENTO DOS CAMPOS DE ACESSO
   const [usuario, setUsuario] = useState("");
   const [senha, setSenha] = useState("");
 
-  // Estado da cooperativa selecionada
+  // GERENCIAMENTO DA COOPERATIVA SELECIONADA
   const [cooperativa, setCooperativa] = useState("");
 
-  // Controle da lista de cooperativas
+  // CONTROLE DE EXIBIÇÃO DO MODAL DE COOPERATIVAS
   const [modalVisivel, setModalVisivel] = useState(false);
 
-  // Controle de visualização da senha
+  // CONTROLE DE VISUALIZAÇÃO DA SENHA
   const [mostrarSenha, setMostrarSenha] = useState(false);
 
-  // Opções demonstrativas
+  // LISTA TEMPORÁRIA DE COOPERATIVAS
   const cooperativas = ["R3 Cooperativa", "R3 Empresa", "Rede Alternativa"];
 
-  // Selecionar cooperativa
+  // SELEÇÃO DA COOPERATIVA PARA AUTENTICAÇÃO
+  // Define a cooperativa selecionada e fecha o modal de opções.
   function selecionarCooperativa(nome) {
     setCooperativa(nome);
     setModalVisivel(false);
   }
 
-  // Login demonstrativo
+  // VALIDAÇÃO DOS CAMPOS E AUTENTICAÇÃO DEMONSTRATIVA
+  // Verifica o preenchimento dos campos obrigatórios antes de prosseguir.
   function realizarLogin() {
     if (!usuario.trim() || !senha || !cooperativa) {
       Alert.alert("Atenção", "Preencha todos os campos para continuar.");
@@ -60,7 +62,7 @@ export default function LoginScreen({ navigation }) {
           contentContainerStyle={styles.conteudo}
           keyboardShouldPersistTaps="handled"
         >
-          {/* Cabeçalho */}
+          {/* CABEÇALHO DA TELA DE LOGIN */}
           <View style={styles.cabecalho}>
             <Image
               source={require("../../assets/images/logo-si.png")}
@@ -75,9 +77,9 @@ export default function LoginScreen({ navigation }) {
             </Text>
           </View>
 
-          {/* Formulário */}
+          {/* FORMULÁRIO DE AUTENTICAÇÃO */}
           <View style={styles.formulario}>
-            {/* Usuário */}
+            {/* CAMPO DE USUÁRIO */}
             <Text style={styles.label}>Usuário</Text>
 
             <TextInput
@@ -89,7 +91,7 @@ export default function LoginScreen({ navigation }) {
               autoCapitalize="none"
             />
 
-            {/* Senha */}
+            {/* CAMPO DE SENHA */}
             <Text style={styles.label}>Senha</Text>
 
             <View style={styles.campoSenha}>
@@ -113,7 +115,7 @@ export default function LoginScreen({ navigation }) {
               </Pressable>
             </View>
 
-            {/* Cooperativa */}
+            {/* SELEÇÃO DA COOPERATIVA */}
             <Text style={styles.label}>Cooperativa / Empresa</Text>
 
             <Pressable
@@ -132,13 +134,13 @@ export default function LoginScreen({ navigation }) {
               <Text style={styles.seta}>▼</Text>
             </Pressable>
 
-            {/* Botão entrar */}
+            {/* BOTÃO DE ACESSO */}
             <Pressable style={styles.botaoEntrar} onPress={realizarLogin}>
               <Text style={styles.textoBotao}>ENTRAR</Text>
             </Pressable>
           </View>
 
-          {/* Rodapé */}
+          {/* RODAPÉ DA APLICAÇÃO */}
           <View style={styles.rodape}>
             <Text style={styles.textoRodape}>
               Sistema de Consulta de Produção
@@ -149,7 +151,7 @@ export default function LoginScreen({ navigation }) {
         </ScrollView>
       </KeyboardAvoidingView>
 
-      {/* Modal de seleção da cooperativa */}
+      {/* MODAL DE SELEÇÃO DE COOPERATIVA */}
       <Modal
         visible={modalVisivel}
         transparent={true}

@@ -8,12 +8,31 @@ import {
   ScrollView,
   StatusBar,
   StyleSheet,
+  Alert,
 } from "react-native";
 
 export default function HomeScreen({ navigation }) {
-  // Dados demonstrativos: futuramente virão da API
+  // Dados temporários do cooperado, aguardando integração com a API.
   const cooperado = "Vilany Freitas de Sousa Filha";
   const cooperativa = "R3 Cooperativa";
+  // Exibe uma confirmação antes de retornar à tela anterior.
+  const confirmarSaida = () => {
+    Alert.alert(
+      "Sair da tela?",
+      "Tem certeza de que deseja sair?",
+      [
+        {
+          text: "Não",
+          style: "cancel",
+        },
+        {
+          text: "Sim",
+          onPress: () => navigation.goBack(),
+        },
+      ],
+      { cancelable: false },
+    );
+  };
 
   return (
     <View style={styles.container}>
@@ -23,12 +42,9 @@ export default function HomeScreen({ navigation }) {
         contentContainerStyle={styles.conteudo}
         showsVerticalScrollIndicator={false}
       >
-        {/* CABEÇALHO */}
+        {/* CABEÇALHO DA APLICAÇÃO */}
         <View style={styles.cabecalho}>
-          <Pressable
-            style={styles.botaoVoltar}
-            onPress={() => navigation.goBack()}
-          >
+          <Pressable style={styles.botaoVoltar} onPress={confirmarSaida}>
             <Text style={styles.setaVoltar}>‹</Text>
           </Pressable>
 
@@ -45,7 +61,7 @@ export default function HomeScreen({ navigation }) {
           </View>
         </View>
 
-        {/* IDENTIFICAÇÃO DO COOPERADO */}
+        {/* IDENTIFICAÇÃO DO COOPERADO LOGADO */}
         <View style={styles.cartaoUsuario}>
           <View style={styles.avatar}>
             <View style={styles.cabecaAvatar} />
@@ -59,7 +75,7 @@ export default function HomeScreen({ navigation }) {
           </View>
         </View>
 
-        {/* BANNER DE CONSULTA */}
+        {/* BANNER INFORMATIVO DE CONSULTA */}
         <View style={styles.banner}>
           <View style={styles.bannerIcone}>
             <Image
@@ -82,12 +98,13 @@ export default function HomeScreen({ navigation }) {
           <Text style={styles.folhas}>🌿</Text>
         </View>
 
-        {/* BOTÃO PRINCIPAL */}
+        {/* ACESSO À CONSULTA DE PRODUÇÃO */}
         <Pressable
           style={({ pressed }) => [
             styles.botaoConsulta,
             pressed && styles.botaoPressionado,
           ]}
+          // Direciona o cooperado para a tela de filtros do relatório.
           onPress={() => navigation.navigate("Filters")}
         >
           <Text style={styles.iconeConsulta}>▤⌕</Text>
@@ -95,11 +112,11 @@ export default function HomeScreen({ navigation }) {
           <Text style={styles.textoConsulta}>Consultar{"\n"}Produção</Text>
         </Pressable>
 
-        {/* ESPAÇO PARA A DECORAÇÃO INFERIOR */}
+        {/* ESPAÇAMENTO INFERIOR DO CONTEÚDO */}
         <View style={styles.espacoInferior} />
       </ScrollView>
 
-      {/* RODAPÉ DECORATIVO */}
+      {/* RODAPÉ DA APLICAÇÃO */}
       <View style={styles.rodape}>
         <Text style={styles.iconeRodape}>♻</Text>
       </View>

@@ -14,7 +14,7 @@ import {
 } from "react-native";
 
 export default function FiltersScreen({ navigation }) {
-  // Dados demonstrativos
+  // DADOS TEMPORÁRIOS DA TELA
   const hoje = new Date();
 
   function formatarData(data) {
@@ -63,6 +63,7 @@ export default function FiltersScreen({ navigation }) {
 
   const [agrupado, setAgrupado] = useState("Sim");
 
+  // DADOS DEMONSTRATIVOS, AGUARDANDO INTEGRAÇÃO COM A API.
   const cooperado = "Vilany Freitas de Sousa Filha";
   const cooperativa = "R3 Cooperativa";
 
@@ -130,7 +131,7 @@ export default function FiltersScreen({ navigation }) {
     <View style={styles.container}>
       <StatusBar backgroundColor="#00552E" barStyle="light-content" />
 
-      {/* CABEÇALHO */}
+      {/* CABEÇALHO DA TELA DE FILTROS */}
       <View style={styles.cabecalho}>
         <Pressable
           style={styles.botaoVoltar}
@@ -157,7 +158,7 @@ export default function FiltersScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        {/* PERÍODO */}
+        {/* FILTRO DE PERÍODO */}
         <View style={styles.secaoPeriodo}>
           <Text style={styles.labelSecao}>Período:</Text>
 
@@ -210,7 +211,7 @@ export default function FiltersScreen({ navigation }) {
           </View>
         </View>
 
-        {/* COOPERADO */}
+        {/* IDENTIFICAÇÃO DO COOPERADO */}
         <View style={styles.secaoCooperado}>
           <Text style={styles.labelSecao}>Cooperado(a):</Text>
 
@@ -219,7 +220,7 @@ export default function FiltersScreen({ navigation }) {
           </View>
         </View>
 
-        {/* AGRUPAMENTO */}
+        {/* OPÇÃO DE AGRUPAMENTO DOS LANÇAMENTOS */}
         <View style={styles.secaoAgrupamento}>
           <Text style={styles.labelSecao}>Agrupado:</Text>
 
@@ -248,10 +249,10 @@ export default function FiltersScreen({ navigation }) {
           </View>
         </View>
 
-        {/* ESPAÇO FLEXÍVEL */}
+        {/* ESPAÇAMENTO ENTRE OS FILTROS E O BOTÃO */}
         <View style={styles.espaco} />
 
-        {/* BOTÃO IMPRIMIR */}
+        {/* BOTÃO DE GERAÇÃO DO RELATÓRIO */}
         <Pressable
           style={({ pressed }) => [
             styles.botaoImprimir,
@@ -282,7 +283,7 @@ export default function FiltersScreen({ navigation }) {
         />
       )}
 
-      {/* RODAPÉ */}
+      {/* RODAPÉ DA APLICAÇÃO */}
       <View style={styles.rodape}>
         <Text style={styles.iconeRodape}>♻</Text>
       </View>
