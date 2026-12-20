@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 
 import {
@@ -15,10 +16,34 @@ import {
   Platform,
 } from "react-native";
 
+// USUÁRIOS E COOPERATIVAS PARA TESTES LOCAIS
+const usuariosTeste = [
+  {
+    usuario: "lucas.andrade",
+    senha: "123",
+    cooperativas: [
+      "R3 Cooperativa",
+      "Rede Alternativa",
+    ],
+  },
+  {
+    usuario: "vilany.filha",
+    senha: "123",
+    cooperativas: [
+      "R3 Cooperativa",
+      "R3 Empresa",
+      "Rede Alternativa",
+    ],
+  },
+];
+
 export default function LoginScreen({ navigation }) {
   // GERENCIAMENTO DOS CAMPOS DE ACESSO
   const [usuario, setUsuario] = useState("");
   const [senha, setSenha] = useState("");
+
+  // GERENCIAMENTO DOS DADOS DO USUÁRIO AUTENTICADO
+  const [dadosUsuario, setDadosUsuario] = useState(null);
 
   // GERENCIAMENTO DA COOPERATIVA SELECIONADA
   const [cooperativa, setCooperativa] = useState("");
@@ -29,25 +54,50 @@ export default function LoginScreen({ navigation }) {
   // CONTROLE DE VISUALIZAÇÃO DA SENHA
   const [mostrarSenha, setMostrarSenha] = useState(false);
 
-  // LISTA TEMPORÁRIA DE COOPERATIVAS
-  const cooperativas = ["R3 Cooperativa", "R3 Empresa", "Rede Alternativa"];
-
-  // SELEÇÃO DA COOPERATIVA PARA AUTENTICAÇÃO
-  // Define a cooperativa selecionada e fecha o modal de opções.
-  function selecionarCooperativa(nome) {
-    setCooperativa(nome);
-    setModalVisivel(false);
-  }
-
-  // VALIDAÇÃO DOS CAMPOS E AUTENTICAÇÃO DEMONSTRATIVA
-  // Verifica o preenchimento dos campos obrigatórios antes de prosseguir.
+  // VALIDAÇÃO SIMULADA DO LOGIN
   function realizarLogin() {
-    if (!usuario.trim() || !senha || !cooperativa) {
-      Alert.alert("Atenção", "Preencha todos os campos para continuar.");
+    if (!usuario.trim() || !senha) {
+      Alert.alert(
+        "Atenção",
+        "Preencha o usuário e a senha para continuar."
+      );
       return;
     }
 
-    navigation.navigate("Home");
+    const usuarioEncontrado = usuariosTeste.find(
+      (item) =>
+        item.usuario === usuario.trim() &&
+        item.senha === senha
+    );
+
+    if (!usuarioEncontrado) {
+      Alert.alert(
+        "Acesso negado",
+        "Usuário ou senha inválidos."
+      );
+      return;
+    }
+
+    // ARMAZENA OS DADOS DO USUÁRIO AUTENTICADO
+    setDadosUsuario(usuarioEncontrado);
+
+    // LIMPA A COOPERATIVA ANTERIORMENTE SELECIONADA
+    setCooperativa("");
+
+    // EXIBE AS COOPERATIVAS VINCULADAS AO USUÁRIO
+    setModalVisivel(true);
+  }
+
+  // SELEÇÃO DA COOPERATIVA
+  function selecionarCooperativa(nome) {
+    setCooperativa(nome);
+    setModalVisivel(false);
+
+    // DIRECIONA PARA A TELA PRINCIPAL
+    navigation.navigate("Home", {
+      usuario: dadosUsuario.usuario,
+      cooperativa: nome,
+    });
   }
 
   return (
@@ -89,6 +139,7 @@ export default function LoginScreen({ navigation }) {
               value={usuario}
               onChangeText={setUsuario}
               autoCapitalize="none"
+              autoCorrect={false}
             />
 
             {/* CAMPO DE SENHA */}
@@ -115,27 +166,11 @@ export default function LoginScreen({ navigation }) {
               </Pressable>
             </View>
 
-            {/* SELEÇÃO DA COOPERATIVA */}
-            <Text style={styles.label}>Cooperativa / Empresa</Text>
-
-            <Pressable
-              style={styles.seletor}
-              onPress={() => setModalVisivel(true)}
-            >
-              <Text
-                style={[
-                  styles.textoSeletor,
-                  !cooperativa && styles.placeholder,
-                ]}
-              >
-                {cooperativa || "Selecione sua cooperativa"}
-              </Text>
-
-              <Text style={styles.seta}>▼</Text>
-            </Pressable>
-
             {/* BOTÃO DE ACESSO */}
-            <Pressable style={styles.botaoEntrar} onPress={realizarLogin}>
+            <Pressable
+              style={styles.botaoEntrar}
+              onPress={realizarLogin}
+            >
               <Text style={styles.textoBotao}>ENTRAR</Text>
             </Pressable>
           </View>
@@ -160,11 +195,13 @@ export default function LoginScreen({ navigation }) {
       >
         <View style={styles.fundoModal}>
           <View style={styles.conteudoModal}>
-            <Text style={styles.tituloModal}>Selecione a cooperativa</Text>
+            <Text style={styles.tituloModal}>
+              Selecione a cooperativa
+            </Text>
 
-            {cooperativas.map((item, index) => (
+            {dadosUsuario?.cooperativas.map((item) => (
               <Pressable
-                key={index}
+                key={item}
                 style={styles.opcaoModal}
                 onPress={() => selecionarCooperativa(item)}
               >
@@ -277,31 +314,6 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 
-  seletor: {
-    height: 54,
-    borderWidth: 1,
-    borderColor: "#D8E5DA",
-    borderRadius: 12,
-    paddingHorizontal: 16,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-
-  textoSeletor: {
-    fontSize: 15,
-    color: "#333333",
-  },
-
-  placeholder: {
-    color: "#999999",
-  },
-
-  seta: {
-    color: "#267D40",
-    fontSize: 13,
-  },
-
   botaoEntrar: {
     height: 55,
     backgroundColor: "#12652F",
@@ -377,3 +389,5 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
 });
+
+
